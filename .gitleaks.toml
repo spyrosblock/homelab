@@ -1,0 +1,27 @@
+# The default rules, plus the credentials this repository works with.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "k3s-token"
+description = "K3s server or agent token"
+regex = '''\bK10[0-9a-f]{64}::[^\s"']+'''
+keywords = ["K10"]
+
+[[rules]]
+id = "tailscale-key"
+description = "Tailscale auth, API or OAuth key"
+regex = '''\btskey-[a-z]+-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)?'''
+keywords = ["tskey-"]
+
+[[rules]]
+id = "kubeconfig-client-key"
+description = "Private key embedded in a kubeconfig"
+regex = '''client-key-data:\s*([A-Za-z0-9+/=]{40,})'''
+keywords = ["client-key-data"]
+
+[[rules]]
+id = "age-post-quantum-key"
+description = "Post-quantum age private key, which the default age rule does not match"
+regex = '''AGE-SECRET-KEY-PQ-1[0-9A-Z]{50,}'''
+keywords = ["age-secret-key-pq-1"]

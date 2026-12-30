@@ -1,0 +1,23 @@
+# Private key material and credentials
+*.agekey
+keys.txt
+*.pem
+*.key
+.env
+.env.*
+kubeconfig*
+*.kubeconfig
+
+# Ansible output
+*.retry
+ansible.log
+.ansible/
+
+# Python
+__pycache__/
+.venv/
+
+# Editor files, which can hold old versions of a file
+.*.sw?
+*.un~
+*~
